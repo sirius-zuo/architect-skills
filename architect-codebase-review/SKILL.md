@@ -124,6 +124,8 @@ If `codegraph_available`:
 
 If not `codegraph_available` (or as a fallback per above), infer modules/packages/services and their communication patterns (sync HTTP, async events, queues) from directory layout, naming conventions, and grep, as before.
 
+Apply “Business outcomes in a codebase review” from the shared framework. Carry the business account and its sources, scoped cross-domain assertions and their individual evidence, and decision-relevant gaps into diagram selection.
+
 **Context release:** After completing this mapping, discard raw Bash output and full file content from Steps 1–2 from context. Carry forward the structured architectural summary with its scoped evidence.
 
 ## Step 6: Generate core current-state diagrams
@@ -136,7 +138,7 @@ Always generate both, reflecting the actual code — not an idealized version:
 
 ## Step 7: Propose additional current-state diagrams
 
-Apply rules from `../architect-shared/diagram-selection.md`. Send ONE message with the proposed list and one-line reasons. Wait for user confirmation.
+Apply the shared diagram-selection rules, including the independent triggers for the business architecture overview and four-domain relationship diagram. Send ONE message with the proposed list and the question each would answer. Wait for user confirmation.
 
 ## Step 8: Generate confirmed current-state diagrams
 
@@ -151,9 +153,9 @@ Before proceeding, scan all generated Mermaid code for common syntax errors docu
 - Subgraph IDs colliding with node IDs (use distinct prefixes like `sg-` for subgraphs)
 - Bare `break` without `when` clause in sequence diagrams
 
-Apply “Validate relationship semantics” in `../architect-shared/diagram-selection.md` to key relationships using the evidence summary. Fix any syntax or semantic issues before moving on.
+Apply “Validate relationship semantics” in `../architect-shared/diagram-selection.md`. Verify that every current-state cross-domain arrow resolves to its own evidence entry on that diagram, including core views. Fix any syntax or semantic issues before moving on.
 
-**Context release:** Discard intermediate diagram drafts and any raw file content still in context. Carry forward the evidence summary and validated diagrams with their captions and source anchors.
+**Context release:** Discard intermediate drafts and raw file content. Carry forward the business account, validated diagrams, their edge-to-evidence associations, qualifications and open questions.
 
 ## Step 10: Evaluate current architecture dynamically
 
@@ -188,6 +190,8 @@ Read `../architect-shared/html-template.md`. Use the codebase review template wi
 - **Current Architecture** — all current-state diagrams in `diagram-card` blocks with narrative; begin this section's narrative with a one-line disclosure: `"Structural analysis assisted by CodeGraph index."` if `codegraph_available`, or `"CodeGraph not available — structural analysis based on file/grep heuristics."` otherwise
 - **Dynamic criteria sections** — one section per evaluated review section from Step 10, in principles document order
 - **Recommended Architecture** — revised diagrams, numbered actionable changes synthesizing all dynamic criteria findings, migration notes
+
+In Current Architecture, introduce the sourced business outcome in prose. Place the confirmed business overview and relationship view near the beginning, before detailed views. A qualifying core or detail card may serve both purposes once. Preserve the acceptance boundary and consequential unknowns when a view is declined. Keep each cross-domain evidence entry beside its own graph.
 
 Use nav links in this order: `#current`, one link per generated criteria anchor from Step 10, then `#recommended`.
 

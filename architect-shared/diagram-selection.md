@@ -31,6 +31,15 @@ After reading the design spec or codebase, identify which of these are warranted
 **Propose when:** Non-trivial deployment topology — cloud infrastructure, containers, multi-region, load balancing, or specific infrastructure requirements.
 **Skip when:** Simple single-server or local-only deployment.
 
+### Additional views for codebase reviews
+
+Evaluate these two questions independently. In the existing proposal, name the question each warranted view would answer. Render only the selections the reader confirms. A core or detailed diagram can serve a selected view when its scope, title, caption and evidence answer the question. Place that card once, near the beginning of Current Architecture, ahead of detailed views.
+
+| View | When to propose it | What the reader should see |
+|---|---|---|
+| **Business architecture overview** | Roles, rules, handoffs or successive deliverables affect a material outcome, and the sources establish meaningful business relationships. A simple goal for one actor usually fits in prose. | Use business terms for the beneficiary, result, relevant capabilities or value stages and the decisive rule or record. Label relationships such as who performs an activity or what a stage delivers. Attach missing accountability to its decision in the caption. |
+| **Four-domain relationship diagram** | An important judgment depends on connecting objects across domains and at least one relevant relationship has evidence. If every candidate is speculative, explain the open question in prose. | Follow one outcome across the relevant business, application, data and technology objects. Show the supported subset. Identify a consequential missing domain or endpoint beside the graph, why it matters and the evidence needed to resolve it. |
+
 ## How to propose
 
 Send exactly one message listing warranted diagrams with one-line reasons:
@@ -51,3 +60,7 @@ For each cross-domain edge, key object repeated across views, or edge used to ju
 2. Read the edge as “source — verb → target.” Verify that an examined source supports that verb in that direction between those particular objects. A component reading a table supports a read edge. Ownership requires evidence of responsibility. A shared name or list position can suggest a candidate.
 3. Keep established relationships visible. For unresolved mappings, name the candidate objects and the missing fact in the caption. If sources conflict, cite both. Label consequential inferences and explain their basis.
 4. Make the diagram understandable in isolation. Use its title, legend, or caption to distinguish configured topology from an observation at a specific time in a specific environment. Attribute imports, calls, deployment, and health claims to the sources that establish them. In a proposed view label the change and cite the current-state finding that motivates it.
+
+**Codebase reports, all current-state diagrams.** For every cross-domain arrow, including arrows in core and reused diagrams, provide a matching caption entry or adjacent table row. Repeat the two named endpoints and directed verb, or use an edge label that uniquely identifies its entry. Use consistent domain-qualified names across views. Specify the project, revision or environment where it affects the assertion.
+
+In that entry, cite an inspected source location and say exactly what it establishes about this edge. For example, for “confirmation endpoint → supports → review of a case revision,” cite the acceptance clause for the purpose and the handler for the exact revision it confirms. Other verbs, such as *writes*, *represents*, *executes on* and *persists in*, require evidence for their own direction and scope. Label consequential inference on the graph or in its keyed entry and explain the reasoning. For a conflict, cite both accounts and their scopes beside the graph and explain which conclusion remains open. Keep unresolved candidates in the caption with the missing fact and a way to resolve it.
