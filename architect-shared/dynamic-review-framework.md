@@ -25,6 +25,18 @@ Use these perspectives as questions while reading. The report sections still com
 
 For a small CLI, a sentence on its user, goal, and application boundary may suffice. For multiple applications, trace one consequential outcome through the relevant perspectives. Investigate a particular entry point, branch, state change, or result only as far as the review decision requires and the allowed sources support.
 
+### Business outcomes in a codebase review
+
+Start with a result that matters to a beneficiary. Read the brief, role mandate or acceptance record that defines the deliverable and what counts as success in this project or exercise. Trace the relevant entry point, contract or state transition. A run record can establish what happened on a particular occasion. If business documentation is missing, describe the visible action and qualify any inferred purpose.
+
+Carry the following into the business narrative at a level of detail proportionate to the question:
+
+- Name the beneficiary, deliverable and acceptance boundary. Describe a capability in terms of what participants can accomplish. Show value stages through the outputs handed from one stage to the next. Include an individual procedure step when it explains a rule or handoff.
+- Separate the actor who performs an action, the role authorized to decide, and the role accountable for the outcome. Identify the source for each consequential responsibility. Attach a missing fact to the specific decision and name what would settle it.
+- Identify the business object, the change that marks completion, the evidence for it and any exception that affects the conclusion. For example, a confirmation write can record who reviewed a revision. A mandate can establish accountability for its quality. A run and result can establish execution and its outcome.
+
+Retain that account, its source anchors and its open questions in the report even if the reader declines optional views. During summarization retain each cross-domain assertion with the scoped identities of both endpoints, its verb, and the evidence for that particular relationship. Reuse that association wherever a finding depends on the edge.
+
 ## Derive Review Sections
 
 1. Treat each `##` heading in `architecture-principles.md` as a candidate section.

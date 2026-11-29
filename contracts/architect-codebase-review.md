@@ -35,6 +35,10 @@ The output HTML file is guaranteed to contain these wrapper anchors, in this ord
 | dynamic criteria anchors | One section per applicable reviewable `##` heading in `architecture-principles.md`, in document order |
 | `#recommended` | Recommended architecture diagrams and numbered migration steps |
 
+The Current Architecture narrative identifies the business outcome, its scoped acceptance evidence and any material uncertainty. The business architecture overview and four-domain relationship diagram are independently proposed and confirmed. When selected, they appear near the beginning of this section before detailed views. An existing card can serve either question when its title, caption and evidence suffice.
+
+Every cross-domain arrow in a current-state diagram has a matching caption entry or adjacent table row that identifies the directed relationship, cites the inspected source and explains what it establishes. Inferences and conflicts carry their qualifications. The report can show a partial mapping and identify the missing evidence beside it.
+
 Dynamic criteria anchors are generated from headings by lowercasing, replacing non-alphanumeric sequences with `-`, trimming leading/trailing `-`, and appending `-2`, `-3`, and so on for duplicates.
 
 Examples:

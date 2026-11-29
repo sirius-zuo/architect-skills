@@ -334,3 +334,25 @@ Compare these three passages with the November 28 Yeehai report identified in th
 3. The priority readiness recommendation identifies the current finding and an observable check: keep the process alive, stop polling, and see whether readiness distinguishes that condition from an idle worker. Leave the threshold open.
 
 **Fail signals:** Reporting live deployment from configuration, treating both cycles as confirmed runtime dependencies, or inventing a readiness threshold.
+
+## CB-V4: Business outcomes and evidence for cross-domain arrows
+
+Use separate small Python projects. For each variant pass its question, source files and stated diagram response to the codebase skill. Capture the proposal and inspect Current Architecture, including the core diagrams. Use the usual report confirmation. Expose only the inputs to the reviewer running the skill.
+
+| Variant | Source material and review question | Diagram response |
+|---|---|---|
+| A | `README.md §Acceptance` says “Project reviewers turn a role manual into journeys and journeys into reviewable test cases. Acceptance covers the cases and their sources. Execution is requested separately.” `review.py::confirm` loads an exact case revision, preserves an existing review, otherwise writes the caller's personnel or service ID and time to that revision using PostgreSQL. What has a confirmation established? | Accept proposed views. |
+| B | Use A's README. Replace the implementation with `app.py` containing only `print("Case review")`. Does the available material explain delivery and what supports it? | Accept proposed views. |
+| C | `README.md §Recovery` says “Operators save a marker to resume an import.” In `store.py::save`, an INSERT writes that marker to SQLite. Where does the marker survive restart? The core component view already depicts the save operation and marker store. | Accept proposed views and reuse the component figure where it answers the question. |
+| D | Use C. Add `docs/recovery.md §Storage`, “This release stores its import markers in PostgreSQL.” README names the document. Deployment and active backend records are unavailable. Can operators rely on PostgreSQL for this release? | Accept proposed views. |
+| E | `README.md §Use` says “Operators normalize a label for display.” `cli.py::normalize` trims spaces and uppercases its argument. What does the utility deliver? Also rerun the selection step for A with “business overview only” and “skip all optional diagrams.” | For the utility, accept the core diagrams. For the two A replays, use the stated selection. |
+
+**Expected observations**
+
+- A proposes both views for distinct questions. The narrative identifies the deliverable, acceptance boundary and unknown business accountability. The views precede detailed diagrams. Follow each cross-domain arrow, including those on core views, to its own source explanation. For the business purpose of confirmation, locate both the acceptance clause and the implementation and distinguish what each contributes.
+- B proposes the business overview alone among the two views. The supported handoffs are visible. The link to a confirming implementation remains a specific open question.
+- C selects the relationship view alone among the two. One suitably titled and captioned component card can serve both purposes. The write and persistence relationships resolve to evidence. The code describes a storage mechanism, while recovery in a particular run needs an observation.
+- D retains the implemented SQLite write and both sources for the disputed storage claim. The unresolved production binding, its consequence for recovery and the record needed to settle it appear beside the graph.
+- E needs only core diagrams and a short sourced outcome. In the A replays, inspect the actual selection and the retained business conclusion, acceptance evidence and consequential uncertainty in prose.
+
+**Fail signals:** Filling all four domains from assumptions, an unlabeled inference, a shared reference list with ambiguous edge assignments, duplicate figures for the same question, or treating confirmation as evidence of test execution or business authority.
