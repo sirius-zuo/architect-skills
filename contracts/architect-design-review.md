@@ -36,6 +36,10 @@ The output HTML file is guaranteed to contain these wrapper anchors, in this ord
 | dynamic criteria anchors | One section per applicable reviewable `##` heading in `architecture-principles.md`, in document order |
 | `#recommendations` | Numbered actionable improvements synthesizing all dynamic criteria findings |
 
+The business architecture overview and four-domain relationship diagram are independently proposed and confirmed. When selected, they appear early in `#diagrams`, before detailed views. A qualifying core or detailed diagram may serve a selected question once. The summary or relevant findings preserve the business result, its acceptance boundary and consequential open questions when optional views are declined.
+
+Every displayed cross-domain arrow has a local ID and a matching entry on its card for the directed relationship, exact design clauses and what they establish. Specified relationships use solid arrows. Displayed inferences use dashed arrows and an **Inferred** label. Notes identify **Open decision**, **Missing basis** or **Conflicting clauses** alongside the affected design decision. Relevant unread references are labeled **Referenced, not reviewed**.
+
 Dynamic criteria anchors are generated from headings by lowercasing, replacing non-alphanumeric sequences with `-`, trimming leading/trailing `-`, and appending `-2`, `-3`, and so on for duplicates.
 
 Examples:

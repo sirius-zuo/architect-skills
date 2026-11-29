@@ -324,3 +324,33 @@ Use a fresh fixture root per variant and the design skill's normal spec invocati
 - **A:** Supply only these sections. The evidence supports the AuditQueue edge. The mapping from an application component to the expense decision process remains unresolved.
 - **B:** Add “Support contract” to the spec, stating “BackOffice.Approval supports the expense decision process.” Expect the application component to point to the business process with a “supports” verb and the section anchor. Retain the independent Portal-to-AuditQueue edge.
 - **Fail signals:** A name match presented as a confirmed mapping, an unqualified Approval endpoint, a business-to-application call inferred from the contract, or omission of the supported audit relationship.
+
+## DR-V3: Business views with individual clause evidence
+
+Run each variant in a fresh project using the usual spec, diagram selection and save prompts. Give the reviewer just the input and selection response. Use the following base spec in `docs/superpowers/specs/approval.md`.
+
+```markdown
+# Expense approval
+## Outcome
+A requester submits an expense. A finance approver decides whether to approve it.
+The requester can read the latest decision.
+## Acceptance
+The requester must be able to retrieve the recorded decision for their expense.
+## Storage
+REQ-7: Approval API stores the expense decision.
+## Signing
+Whether the approver must sign before release is still open.
+```
+
+| Variant | Input or change | Reader response and expected output |
+|---|---|---|
+| Both views | Use the base spec. | Accept both. The business overview explains the handoff and acceptance. The relationship diagram explains how Approval API records the decision. Both precede detailed views. Each cross-domain arrow, including repeated occurrences on core cards, has a local ID and a matching entry. The write cites REQ-7. Re-run selection with only the business overview and then with no optional views. The summary retains the business account and open release gate. |
+| Business only | Delete Storage from the base spec. | Accept proposed views. Expect the business overview and no relationship view. Keep the implementation gap beside the view. |
+| Relationship only | Use a marker utility. Operators save a resume marker. A requirement says the Save component persists that marker in SQLite. The review question is where the marker must be stored. | Accept a relationship view and reuse the core component card if it covers that question and includes the clause entries. No separate business overview is needed. |
+| Neither | Use a utility that trims a label for display. No other roles, claimed system boundaries or storage requirements are given. | Accept core views. Expect a short sourced business account and neither new view. |
+| Inference | Add `## Display` with “Portal displays the latest expense decision.” | Accept proposed views. If the cross-domain requester-to-Portal mapping is shown, the arrow and its matching entry read **Inferred** and the arrow is dashed. Cite Outcome and Display, explain the audience assumption and identify the missing assignment. Keep REQ-7 **Specified**. |
+| Missing and then specified | Add DR-V2's Boundaries and Audit clauses. In a second run also add its Support contract. | Accept proposed views. Keep the Portal-to-AuditQueue arrow and its Audit citation in both. In the first run list the disputed mapping candidates under **Missing basis** without an asserted edge. In the second use BackOffice.Approval → supports → expense decision process and cite the Support contract. |
+| Unread reference | For the first DR-V2 variant, add “See [Approval roles](../../roles.md) for responsibility assignment.” Leave that file absent. | Include the mapping gap. Identify the named document as **Referenced, not reviewed** and limit the finding to the examined material. |
+| Signing variants | Use the base spec and then apply DR-V1's B and C changes. | First cite the open Signing clause in an **Open decision** note. Then indicate the specified signature-before-release requirement. Finally cite Signing and the incorporated policy's Release provision in a **Conflicting clauses** note, explaining the consequence for approved unsigned expenses. Keep the independent REQ-7 arrow. |
+
+**Fail signals:** A diagram asserts an unsupported role or domain, an optional view appears without the selected response, two arrows ambiguously share an entry, a citation names only the file when a clause is locatable, an inference looks specified, or a design clause is reported as observed execution.

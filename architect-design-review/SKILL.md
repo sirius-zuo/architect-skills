@@ -70,7 +70,9 @@ From the spec, identify:
 - Data entities (if any)
 - User types / actors
 
-**Context release:** After completing this extraction, discard the raw spec text and any raw referenced document content from context. Carry forward the structured project context and its scoped evidence summary.
+Identify the business result and beneficiary, the deliverable and acceptance boundary, and the capabilities and handoffs that explain how it is reached. Locate the clauses that assign the actor performing the work, the role authorized to decide and the role accountable for the outcome. Tie missing accountability to the affected decision. Capture cross-domain assertions with scoped endpoints, a directed verb, exact clause anchors, decision status and support. Follow “Design review clause evidence” in the diagram guide when assembling their entries.
+
+**Context release:** After completing this extraction, discard the raw spec and referenced document content. Carry forward the project context, business account, relationship entries, scope and qualifications, counterevidence and unresolved decisions.
 
 ## Step 3: Load shared references
 
@@ -92,7 +94,7 @@ Use `["..."]` quoted form for ALL node labels to avoid special character issues:
 
 ## Step 5: Propose additional diagrams
 
-Apply the rules from `../architect-shared/diagram-selection.md`. Send ONE message listing warranted diagrams with one-line reasons. Wait for user confirmation before proceeding.
+Apply the shared diagram-selection rules, including the independent triggers for the business architecture overview and four-domain relationship diagram. Send ONE message listing warranted diagrams and the question each answers. Wait for user confirmation before proceeding.
 
 ## Step 6: Generate all diagrams
 
@@ -107,9 +109,9 @@ Before proceeding, scan all generated Mermaid code for common syntax errors docu
 - Subgraph IDs colliding with node IDs (use distinct prefixes like `sg-` for subgraphs)
 - Bare `break` without `when` clause in sequence diagrams
 
-Apply “Validate relationship semantics” in `../architect-shared/diagram-selection.md` to key relationships using the evidence summary. Fix any syntax or semantic issues before moving on.
+Apply “Validate relationship semantics” and “Design review clause evidence” in `../architect-shared/diagram-selection.md`. Check that every displayed cross-domain arrow has an ID and a matching clause entry on its own card, including core and reused diagrams. Check the direction, scope, decision and evidentiary support. Fix any syntax or semantic issues before moving on.
 
-**Context release:** Discard intermediate diagram drafts and raw shared reference file content. Carry forward the evidence summary and validated diagrams with their captions and source anchors.
+**Context release:** Discard intermediate diagram drafts and raw shared reference content. Carry forward the business account, evidence summary and validated diagrams with their edge entries and notes about unresolved relationships.
 
 ## Step 8: Evaluate the design dynamically
 
@@ -129,13 +131,13 @@ Using the dynamic review framework:
 
 The principles file is the single source of truth. Do not hardcode a fixed domain list in this skill.
 
-**Context release:** Discard the full text of `architecture-principles.md` and `dynamic-review-framework.md`. Carry forward evaluated headings, anchors, warnings, validated diagrams and captions, and classified findings with their scoped evidence and counterevidence.
+**Context release:** Discard the full text of `architecture-principles.md` and `dynamic-review-framework.md`. Carry forward the business account, evaluated headings and anchors, warnings, validated diagrams with their edge entries and open questions, and findings with their scoped evidence and counterevidence.
 
 ## Step 9: Build the HTML report
 
 Read `../architect-shared/html-template.md`. Fill in the design review template with:
 - **Executive summary** — 2-3 sentences on what the system is and key architectural choices
-- **Architecture diagrams** — each diagram in a `diagram-card` with title and one-line description
+- **Architecture diagrams** — each diagram in a `diagram-card` with a title, description and its own relationship entries and notes. Place selected business and relationship views early, before detailed views.
 - **Dynamic criteria sections** — one section per evaluated review section from Step 8, in principles document order
 - **Recommendations** — numbered actionable improvements synthesizing all dynamic criteria findings
 
@@ -143,7 +145,7 @@ Use nav links in this order: `#summary`, `#diagrams`, one link per generated cri
 
 If Step 8 produced warnings, include them in the Executive Summary card or a short note before Recommendations.
 
-Place source locations and what they establish beside each major finding, key diagram edge (in its caption), or migration recommendation using the existing text elements. Keep open decisions and reviewer proposals identifiable.
+Keep the sourced business result, acceptance boundary and consequential uncertainty in the summary or relevant findings even when optional views are declined. Place source locations and what they establish beside each major finding and recommendation. Keep the design decisions, evidence qualifications and reviewer proposals identifiable.
 
 Each `finding` block must follow this exact structure for the CSS layout to work:
 ```
