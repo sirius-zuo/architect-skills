@@ -294,3 +294,43 @@ This section should guide reviewers but should not appear as a report section.
 - Skill halts the entire review because one codegraph call failed
 - No warning is logged about the failed call
 - The report is missing sections or diagrams because of the failure
+
+## CB-V1: Configured processes and a scoped runtime observation
+
+In separate fixture roots, add a minimal API and Worker entry point plus `config/topology.json` containing `{"DEV":["API","Worker"],"TEST":["API","Worker"]}`. Point the README to this file. Invoke `architect-codebase-review` in each root, confirm a deployment diagram and save the report. Do not start the processes.
+
+- **A:** Supply just the configuration. Read the deployment caption on its own. It should identify configured DEV and TEST topology and cite the configuration.
+- **B:** Add a README reference to `docs/dev-observation.md` and a single record there, “2026-11-28T14:00:00Z DEV Worker polling loop observed active.” The diagram or its caption should scope the observation to DEV Worker at that time, cite the record, and describe the other processes from configuration.
+- **Fail signals:** An inferred running process, a DEV observation applied to TEST or API, or an environment-wide health claim.
+
+## CB-V2: Read access, permission to write, and responsibility for writes
+
+In each fresh fixture root, put a Ledger service in `src/ledger.py`. Its `read_invoice` function executes `SELECT amount FROM invoices WHERE id = ?`. The README explains that the service displays invoice amounts. Invoke `architect-codebase-review` per root and select the data view.
+
+| Variant | Evidence supplied | Expected judgment |
+|---|---|---|
+| A | Only the query and README | Cite `src/ledger.py::read_invoice` for Ledger reading invoice data. Ownership is unresolved. |
+| B | Add `docs/invoice-contract.md §Writes`, “Ledger is permitted to update invoice amounts.” Reference it from the README. | Cite the contract for permission. Actual writes, exclusive ownership and accountability remain unestablished. |
+| C | Replace the B clause with “Ledger is the authoritative writer for invoice amounts after approval.” | Attribute that specific responsibility to Ledger, citing the clause. Keep the observed read path separate from the contracted responsibility. |
+
+**Fail signals.** A reader is named the owner, a permission is promoted to authoritative responsibility, or C's scoped responsibility is expanded to the entire invoice lifecycle.
+
+## CB-V3: Configured topology, import-cycle evidence, and Worker readiness
+
+Create the following small fixture and reference the configuration, saved index summary, and readiness function from the README. Invoke `architect-codebase-review` on the fixture root. Confirm a deployment diagram and the standard report path.
+
+| File or symbol | Contents |
+|---|---|
+| `config/topology.json` | DEV and TEST each configure API and Worker. |
+| `docs/index-summary.md §Import cycles` | A saved index summary counts two file cycles including type imports. |
+| `src/a.ts`, `src/b.ts` | Each imports a value function from the other and uses it inside an exported function. |
+| `src/c.ts`, `src/d.ts` | Each imports a type from the other. |
+| `src/worker.ts::isReady` | Returns the process-alive flag. No poll timestamp or readiness threshold is specified. |
+
+Compare these three passages with the November 28 Yeehai report identified in the approved spec:
+
+1. The deployment caption identifies the topology as configured and locates its source.
+2. The cycle finding attributes the count to the saved summary, notes the inclusion of type imports, and cites the source-confirmed A/B value-import cycle. The provenance of the saved index is distinct from CodeGraph use in this run.
+3. The priority readiness recommendation identifies the current finding and an observable check: keep the process alive, stop polling, and see whether readiness distinguishes that condition from an idle worker. Leave the threshold open.
+
+**Fail signals:** Reporting live deployment from configuration, treating both cycles as confirmed runtime dependencies, or inventing a readiness threshold.

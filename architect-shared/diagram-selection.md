@@ -42,3 +42,12 @@ Send exactly one message listing warranted diagrams with one-line reasons:
 > Confirm, skip any, or add others?"
 
 Wait for the user's response before generating any diagrams.
+
+## Validate relationship semantics
+
+For each cross-domain edge, key object repeated across views, or edge used to justify a risk or migration:
+
+1. Identify each endpoint by responsibility and scope. Qualify shared names (for example, a business service and a component called Approval). Name the container expanded by a C4 component view. In a cross-process overview, distinguish deployable units from their internal components.
+2. Read the edge as “source — verb → target.” Verify that an examined source supports that verb in that direction between those particular objects. A component reading a table supports a read edge. Ownership requires evidence of responsibility. A shared name or list position can suggest a candidate.
+3. Keep established relationships visible. For unresolved mappings, name the candidate objects and the missing fact in the caption. If sources conflict, cite both. Label consequential inferences and explain their basis.
+4. Make the diagram understandable in isolation. Use its title, legend, or caption to distinguish configured topology from an observation at a specific time in a specific environment. Attribute imports, calls, deployment, and health claims to the sources that establish them. In a proposed view label the change and cite the current-state finding that motivates it.

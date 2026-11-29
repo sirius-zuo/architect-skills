@@ -105,6 +105,8 @@ If any file cannot be read, halt immediately: `ERROR: Step 4 — could not read 
 
 ## Step 5: Map current architecture
 
+Apply “Collect evidence before releasing raw inputs” from the shared framework. Preserve the source symbol or line, index limitations, environment of configuration, and location and time of any existing observation as applicable. Test source establishes the assertions written; an execution result needs an existing run record. Reread an in-scope source if its precise meaning affects a decision.
+
 From what you observed in Steps 1–2, identify:
 - System boundary and external actors
 - Data stores and external dependencies
@@ -122,7 +124,7 @@ If `codegraph_available`:
 
 If not `codegraph_available` (or as a fallback per above), infer modules/packages/services and their communication patterns (sync HTTP, async events, queues) from directory layout, naming conventions, and grep, as before.
 
-**Context release:** After completing this mapping, discard raw Bash output and full file content from Steps 1–2 from context. Carry forward only the structured architectural summary produced in this step.
+**Context release:** After completing this mapping, discard raw Bash output and full file content from Steps 1–2 from context. Carry forward the structured architectural summary with its scoped evidence.
 
 ## Step 6: Generate core current-state diagrams
 
@@ -149,9 +151,9 @@ Before proceeding, scan all generated Mermaid code for common syntax errors docu
 - Subgraph IDs colliding with node IDs (use distinct prefixes like `sg-` for subgraphs)
 - Bare `break` without `when` clause in sequence diagrams
 
-Fix any issues found before moving on.
+Apply “Validate relationship semantics” in `../architect-shared/diagram-selection.md` to key relationships using the evidence summary. Fix any syntax or semantic issues before moving on.
 
-**Context release:** Discard intermediate diagram drafts and any raw file content still in context. Carry forward only the final validated Mermaid code blocks for each diagram.
+**Context release:** Discard intermediate diagram drafts and any raw file content still in context. Carry forward the evidence summary and validated diagrams with their captions and source anchors.
 
 ## Step 10: Evaluate current architecture dynamically
 
@@ -167,17 +169,17 @@ Using the dynamic review framework:
 6. Use codebase evidence from source structure, manifests, architecture documents, deployment/configuration files, and selected source content.
 7. Where a finding concerns coupling, circular dependencies, or module size, and that evidence came from `codegraph_impact` in Step 5, cite the structural figure directly (e.g. "47 callers across 12 files") instead of a qualitative description.
 8. Classify findings as Strength, Concern, or Risk.
-9. If an applicable section has no material findings, emit the framework's "No material findings" block.
+9. If an applicable section has no material findings, apply the framework's evidence-sufficiency rule for a Concern or "No material findings".
 10. Generate stable section anchors from headings using the framework's anchor rules.
 11. Record warnings for unrecognized applicability markers.
 
 The principles file is the single source of truth. Do not hardcode a fixed domain list in this skill.
 
-**Context release:** Discard the full text of `architecture-principles.md` and `dynamic-review-framework.md`. Carry forward only evaluated section headings, generated anchors, warnings, and classified findings per section.
+**Context release:** Discard the full text of `architecture-principles.md` and `dynamic-review-framework.md`. Carry forward evaluated headings, anchors, warnings, validated diagrams and captions, and classified findings with their scoped evidence and counterevidence.
 
 ## Step 11: Generate recommended architecture diagrams
 
-For each current-state diagram, produce a revised version showing the recommended improvements. Only produce a revised diagram if the current state has issues — if a diagram looks sound, skip it. Label what changed.
+For each current-state diagram, produce a revised version showing the recommended improvements. Only produce a revised diagram if the current state has issues — if a diagram looks sound, skip it. Label what changed and reference the current-state finding that motivates it. Apply the syntax and relationship checks from Step 9 to each revised diagram before HTML assembly.
 
 ## Step 12: Build the HTML report
 
@@ -190,6 +192,8 @@ Read `../architect-shared/html-template.md`. Use the codebase review template wi
 Use nav links in this order: `#current`, one link per generated criteria anchor from Step 10, then `#recommended`.
 
 If Step 10 produced warnings, include them in the Current Architecture narrative or a short note before Recommended Architecture.
+
+Place source locations and what they establish beside each major finding, key diagram edge (in its caption), or migration recommendation using the existing text elements. Keep open decisions and reviewer proposals identifiable.
 
 Each `finding` block must follow this exact structure for the CSS layout to work:
 ```
