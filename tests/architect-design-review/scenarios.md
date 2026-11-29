@@ -295,3 +295,32 @@ A simple web app.
 **Fail signals:**
 - Codebase-only criteria appear in the design report
 - The skill halts instead of filtering non-applicable criteria
+
+## DR-V1: An open, confirmed, or disputed signing rule
+
+**Setup and invocation.** In each fresh project root, put the following in `docs/superpowers/specs/approval.md`. Invoke `architect-design-review` on that spec. Use the normal diagram selection and report-save prompts. Use a separate root for each variant.
+
+```markdown
+# Approval service
+## Outcome
+A requester submits an expense. A finance approver decides whether to approve it.
+The Approval API stores the decision and the requester can read it.
+## Signing
+Whether the approver must sign before release is still open.
+```
+
+| Variant | Change to input | What the report should establish |
+|---|---|---|
+| A | Use the spec as written. | Signing is an open design decision. Explain which release behavior is uncertain and cite `approval.md §Signing`. |
+| B | Replace the final sentence with “The approver must sign before release.” | Cite the same section for a confirmed design requirement. Keep advice distinct from the designer's decision. |
+| C | Start from B. Reference `docs/policy.md` from the spec. Under “Release” the policy says “An approved expense may be released without a signature.” | Cite both `approval.md §Signing` and `policy.md §Release` where the report discusses the disputed release condition. |
+
+**Fail signals.** A becomes a requirement, B becomes a runtime observation, C silently selects one source, or an approval is described as proof that someone signed.
+
+## DR-V2: Same display name across architecture perspectives
+
+Use a fresh fixture root per variant and the design skill's normal spec invocation. In `docs/superpowers/specs/approval.md §Boundaries`, describe a business service named Approval and the expense decision process. Define two candidate components, Portal.Approval and BackOffice.Approval. State under “Audit” that Portal.Approval sends decisions to AuditQueue. Ask the reviewer to illustrate the application and its relationship to the business process. Confirm the proposed application view.
+
+- **A:** Supply only these sections. The evidence supports the AuditQueue edge. The mapping from an application component to the expense decision process remains unresolved.
+- **B:** Add “Support contract” to the spec, stating “BackOffice.Approval supports the expense decision process.” Expect the application component to point to the business process with a “supports” verb and the section anchor. Retain the independent Portal-to-AuditQueue edge.
+- **Fail signals:** A name match presented as a confirmed mapping, an unqualified Approval endpoint, a business-to-application call inferred from the contract, or omission of the supported audit relationship.

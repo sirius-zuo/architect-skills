@@ -60,6 +60,8 @@ Read it fully. Read any documents it references.
 
 ## Step 2: Extract project context
 
+Read `../architect-shared/dynamic-review-framework.md` now and apply “Collect evidence before releasing raw inputs” to the spec and examined references. If the framework is unavailable, apply the Step 3 named-file error, reporting the first missing reference in the existing order (principles, framework, diagram selection). For each consequential design decision, record whether it is open or confirmed. A conflict carries both section anchors and the affected decision into the summary.
+
 From the spec, identify:
 - Project type (web app, CLI, library, service, mobile, etc.)
 - Tech stack and frameworks
@@ -68,13 +70,12 @@ From the spec, identify:
 - Data entities (if any)
 - User types / actors
 
-**Context release:** After completing this extraction, discard the raw spec text and any raw referenced document content from context. Carry forward only the structured project context summary produced in this step.
+**Context release:** After completing this extraction, discard the raw spec text and any raw referenced document content from context. Carry forward the structured project context and its scoped evidence summary.
 
 ## Step 3: Load shared references
 
-Read all three files:
+Retain the framework loaded in Step 2. Read the other two references:
 - `../architect-shared/architecture-principles.md`
-- `../architect-shared/dynamic-review-framework.md`
 - `../architect-shared/diagram-selection.md`
 
 If any file cannot be read, halt immediately: `ERROR: Step 3 — could not read [filename]. The architect-shared/ directory may be missing or misconfigured. Stopping.`
@@ -106,9 +107,9 @@ Before proceeding, scan all generated Mermaid code for common syntax errors docu
 - Subgraph IDs colliding with node IDs (use distinct prefixes like `sg-` for subgraphs)
 - Bare `break` without `when` clause in sequence diagrams
 
-Fix any issues found before moving on.
+Apply “Validate relationship semantics” in `../architect-shared/diagram-selection.md` to key relationships using the evidence summary. Fix any syntax or semantic issues before moving on.
 
-**Context release:** Discard intermediate diagram drafts and raw shared reference file content. Carry forward only the final validated Mermaid code blocks for each diagram.
+**Context release:** Discard intermediate diagram drafts and raw shared reference file content. Carry forward the evidence summary and validated diagrams with their captions and source anchors.
 
 ## Step 8: Evaluate the design dynamically
 
@@ -122,13 +123,13 @@ Using the dynamic review framework:
 4. Preserve the principles document order.
 5. Evaluate each applicable section against the structured project context summary from Step 2.
 6. Classify findings as Strength, Concern, or Risk.
-7. If an applicable section has no material findings, emit the framework's "No material findings" block.
+7. If an applicable section has no material findings, apply the framework's evidence-sufficiency rule for a Concern or "No material findings".
 8. Generate stable section anchors from headings using the framework's anchor rules.
 9. Record warnings for unrecognized applicability markers.
 
 The principles file is the single source of truth. Do not hardcode a fixed domain list in this skill.
 
-**Context release:** Discard the full text of `architecture-principles.md` and `dynamic-review-framework.md`. Carry forward only evaluated section headings, generated anchors, warnings, and classified findings per section.
+**Context release:** Discard the full text of `architecture-principles.md` and `dynamic-review-framework.md`. Carry forward evaluated headings, anchors, warnings, validated diagrams and captions, and classified findings with their scoped evidence and counterevidence.
 
 ## Step 9: Build the HTML report
 
@@ -141,6 +142,8 @@ Read `../architect-shared/html-template.md`. Fill in the design review template 
 Use nav links in this order: `#summary`, `#diagrams`, one link per generated criteria anchor from Step 8, then `#recommendations`.
 
 If Step 8 produced warnings, include them in the Executive Summary card or a short note before Recommendations.
+
+Place source locations and what they establish beside each major finding, key diagram edge (in its caption), or migration recommendation using the existing text elements. Keep open decisions and reviewer proposals identifiable.
 
 Each `finding` block must follow this exact structure for the CSS layout to work:
 ```
